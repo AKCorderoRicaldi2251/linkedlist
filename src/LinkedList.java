@@ -15,6 +15,7 @@ public class LinkedList {
 
     /**
      * Adds a new node to the lined list
+     *
      * @param data - the String we are adding
      */
     public void add(String data) {
@@ -47,16 +48,94 @@ public class LinkedList {
         }
         return itemFound;
     }
+    public void remove(String item) {
+        if (head == null) return;
 
-    /**
-     * For your in class exercise explore completing the following methods for a Singly Linked list supported by
-     * your tutor.
-     *     // remove
-     *     // replace
-     *     // delete
-     *     // add at head
-     *     // menu
-     * If you complete all of these save the code, copy  and refactor the entire project as a doubly linked list.
-     */
+        if (head.getData().equals(item)) {
+            head = head.getNext();
+            size--;
+            if (head == null) {
+                tail = null;
+            }
+            return;
+        }
 
+        Node current = head;
+        Node previous = null;
+
+        while (current != null && !current.getData().equals(item)) {
+            previous = current;
+            current = current.getNext();
+        }
+
+        if (current == null) return; // Not found
+
+        previous.setNext(current.getNext());
+
+        if (current == tail) {
+            tail = previous;
+        }
+
+        size--;
+    }
+
+    public boolean replace(String oldItem, String newItem) {
+        Node current = head;
+
+        while (current != null) {
+            if (current.getData().equals(oldItem)) {
+                current.setData(newItem);
+                return true;
+            }
+            current = current.getNext();
+        }
+        return false;
+    }
+
+    public void delete(int index) {
+        if (index < 0 || index >= size) {
+            System.out.println("Error: Index out of bounds");
+            return;
+        }
+
+        if (index == 0) {
+            head = head.getNext();
+            size--;
+            if (head == null) {
+                tail = null;
+            }
+            return;
+        }
+
+        Node previous = head;
+        for (int i = 0; i < index - 1; i++) {
+            previous = previous.getNext();
+        }
+
+        Node toRemove = previous.getNext();
+
+
+        previous.setNext(toRemove.getNext());
+
+        if (toRemove == tail) {
+            tail = previous;
+        }
+
+        size--;
+    }
+
+    public void addAtHead(String data) {
+        Node newNode = new Node(data);
+
+        if (isEmpty()) {
+            head = newNode;
+            tail = newNode;
+        } else {
+            newNode.setNext(head);
+            head = newNode;
+        }
+        size++;
+    }
 }
+
+
